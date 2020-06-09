@@ -111,21 +111,23 @@ python3 api.py
     如果没有广播成功，返回错误码和错误的描述信息.   
 
 
- 1. **http://127.0.0.1:9902/upload**   
-    上传图片功能
-    选择本地图片，上传成功后返回图片的id（图片内容md5后的结果）   
+ 1. **http://127.0.0.1:9902/updata/base64_data**   
+    上传base64数据
     返回json数据如下例所示  
     ```
     {
-        "msg": "236508d1d0be6b3b7771e82a6dd7bfb7.png", 
-        "success": 0
+        "id": 5, 
+        "state": "success"
     }
     ```
+    成功的新增加了一条数据
 
-
- 1. **http://127.0.0.1:9902/show/{imgid}.png**  
-    查看上传的图片
-
-
- 1. **http://127.0.0.1:9902/download/{imgid}.png**  
-    下载上传的图片
+ 1. **http://127.0.0.1:9902/getdata/5**  
+    得到指定ID的数据
+    ```
+    {
+        "data": "hello camera", 
+        "state": "success"
+    }
+    ```
+    成功返回id为5的数据，数据内容为hello camera
