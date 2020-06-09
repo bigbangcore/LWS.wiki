@@ -21,7 +21,7 @@ python3 api.py
 
 ## 四、接口说明
 
- 1. **http://127.0.0.1:5000/utxo/forkid/addr**
+ 1. **http://127.0.0.1:9902/utxo/forkid/addr**
 
     查看指定分支下关于指定的地址的utxo列表
 
@@ -45,7 +45,7 @@ python3 api.py
     交易的txid为:5edb7399b0d87ceb06a98f9aedf2f5c6da394dbb9d7480b9aaa1b653d1967bb1;  
 
     
- 1. **http://127.0.0.1:5000/transaction/forkid/addr**
+ 1. **http://127.0.0.1:9902/transaction/forkid/addr**
     
     查看指定分支下关于指定的地址的交易id列表（包括转入和转出）  
 
@@ -66,7 +66,7 @@ python3 api.py
     该地址在指定分支下共有三条交易  
 
 
- 1. **http://127.0.0.1:5000/transaction/txid**
+ 1. **http://127.0.0.1:9902/transaction/txid**
     
     查看指定交易id的详细信息  
 
@@ -106,6 +106,26 @@ python3 api.py
     该交易表示 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm 转给 20c0519nhpsnma9kchat82ddjpb4z72hcp2xefy3deg3thfv4m1wzd5qe 100000.0BBC，手续费为0.05BBC,该交易已经被确认了10122个高度.     
 
 
- 1. **http://127.0.0.1:5000/sendrawtransaction/hexdata**   
+ 1. **http://127.0.0.1:9902/sendrawtransaction/hexdata**
     广播交易，hexdata为交易的16进制数据，广播成功后返回交易的id.   
     如果没有广播成功，返回错误码和错误的描述信息.   
+
+
+ 1. **http://127.0.0.1:9902/upload**   
+    上传图片功能
+    选择本地图片，上传成功后返回图片的id（图片内容md5后的结果）   
+    返回json数据如下例所示  
+    ```
+    {
+        "msg": "236508d1d0be6b3b7771e82a6dd7bfb7.png", 
+        "success": 0
+    }
+    ```
+
+
+ 1. **http://127.0.0.1:9902/show/{imgid}.png**  
+    查看上传的图片
+
+
+ 1. **http://127.0.0.1:9902/download/{imgid}.png**  
+    下载上传的图片
