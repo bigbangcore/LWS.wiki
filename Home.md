@@ -6,14 +6,15 @@ LWS 是 light wallet service 的缩写，是架设在 BigBang Core 公有区块�
 中文：https://www.bigbangcore.com/whitepaper/BigBang_Technical_WhitePaper.pdf  
 English：https://www.bigbangcore.com/whitepaper/BigBang_Technical_WhitePaper_EN.pdf  
 
-# English Doc
-
- - [Deployment Instructions](https://github.com/bigbangcore/LWS/wiki/Deployment)
- - [Interface Instructions](https://github.com/bigbangcore/LWS/wiki/Interface)
-
 # 中文文档
 
  - [[部署文档]]
  - [[接口说明文档]]
  - [[WebAPI文档]]
  - [[客户端SDK开发]]
+
+# English Doc
+
+ - [Deployment Instructions](https://github.com/bigbangcore/LWS/wiki/Deployment)
+ - [Interface Instructions](https://github.com/bigbangcore/LWS/wiki/Interface)
+
