@@ -10,7 +10,7 @@ English：https://www.bigbangcore.com/whitepaper/BigBang_Technical_WhitePaper_EN
 
  - [[部署文档]]
  - [[WebAPI文档]]
- - [[客户端SDK开发]]
+ - [[硬件SDK接入]]
  - [[接口说明文档]]
 
 # English Doc
