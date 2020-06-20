@@ -1,4 +1,4 @@
-# 客户端SDK开发
+# 硬件SDK接入
 
 ## lws-iot-sdk-c
 
