@@ -1,0 +1,15 @@
+{
+    "title": "lws-lwc手册",
+    "author": "BBC-shang",
+    "description": "lws-lwc使用部署方法",
+    "language": "zh-hans",
+    "gitbook": "3.2.3",
+    "structure": {
+        "readme": "Home.md"
+    },
+    "links": {
+        "sidebar": {
+            "我的狗窝": "https://github.com/bigbangcore/lws/wiki"
+        }
+    }
+}
