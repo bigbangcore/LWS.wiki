@@ -10,7 +10,9 @@ English：https://www.bigbangcore.com/whitepaper/BigBang_Technical_WhitePaper_EN
 
  - [[部署文档]]
  - [[WebAPI文档]]
- - [[硬件SDK接入]]
+ - [[Linux系统SDK接入]]
+ - [[裸系统（MCU）SDK接入]]
+ - [[安全硬件操作接口]]
  - [[接口说明文档]]
 
 # English Doc
