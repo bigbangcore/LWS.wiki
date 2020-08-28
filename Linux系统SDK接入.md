@@ -1,4 +1,4 @@
-# 硬件SDK接入
+# Linux系统SDK接入
 
 ## lws-iot-sdk-c
 
