@@ -1,5 +1,3 @@
-# Linux系统SDK接入
-
 ## lws-iot-sdk-c
 
 ### 安装
