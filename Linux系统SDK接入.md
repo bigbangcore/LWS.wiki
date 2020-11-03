@@ -200,7 +200,7 @@ int main(int argc, char **argv)
             vch_data.desc = b64_json;
             vch_data.desc_size = strlen(b64_json);
             
-			// 模拟传感器数据
+            // 模拟传感器数据
             char json[100] = {'\0'};
             sprintf(json, "{\"temperature\": %f}", get_temperature());
 
