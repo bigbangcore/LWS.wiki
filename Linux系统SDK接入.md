@@ -159,7 +159,7 @@ int main(int argc, char **argv)
         lwsiot_secret_set(lws_client, NULL, key);
         // 绑定分支
         lwsiot_fork_set(lws_client, fork, LwsForkAdd);
-		// 连接
+        // 连接
         LwsIoTError rc = lwsiot_connect(lws_client, lws, host, port);
         if (LwsSuccess != rc) {
             printf("mqtt cant open: %s:%d\n", lws, rc);
