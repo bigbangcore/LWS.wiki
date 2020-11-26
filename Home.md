@@ -12,6 +12,7 @@ English：https://www.bigbangcore.com/whitepaper/BigBang_Technical_WhitePaper_EN
  - [[WebAPI文档]]
  - [[Linux系统SDK接入]]
  - [[裸系统（MCU）SDK接入]]
+ - [[硬件接口示意图]]
  - [[安全硬件操作接口]]
  - [[LWS接口说明文档]]
 
