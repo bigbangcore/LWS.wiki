@@ -11,10 +11,10 @@ English：https://www.bigbangcore.com/whitepaper/BigBang_Technical_WhitePaper_EN
  - [[LWS 接口说明文档]]
  - [[LWS 部署文档]]
  - [[LWS WebAPI文档]]
- - [[LWC - Linux系统SDK接入]]
- - [[LWC - 安全硬件操作接口]]
- - [[裸系统（MCU）SDK接入]]
- - [[硬件接口示意图]]
+ - [[LWS Linux系统SDK接入]]
+ - [[LWC 安全硬件操作接口]]
+ - [[LWC 裸系统（MCU）SDK接入]]
+ - [[LWC 硬件接口示意图]]
 
 # English Doc
 
