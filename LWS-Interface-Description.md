@@ -55,3 +55,49 @@ Payload：
 
 Payload：
 
+**（此处差个表格）**
+
+Sync Reply
+
+> Topic: {$LWC-ID}/lwc/SyncReply
+
+> Way of calling: LWS→LWC
+
+> Description: LWS’s reply to Sync Request
+
+Payload：
+
+**（此处差个表格）**
+
+### 3. SendTx Request
+
+* SendTx Request
+
+> Topic: {$LWS-ID}/lws/SendTxReq
+
+> Way of calling: :LWC→LWS
+
+> Description: LWC sends Tx request
+
+Payload：
+
+**（此处差个表格）**
+
+* SendTx Reply
+
+> Topic: {$LWC-ID}/lwc/SendTxReply
+
+> Way of calling: LWS→LWC
+
+> Description: LWS’s reply to SendTx Request
+
+Payload：
+
+**（此处差个表格）**
+
+
+
+
+
+
+
