@@ -33,4 +33,25 @@ Conform to MQTT v3.1.1 protocol specifications as follows:
 
 Payload：
 
+**（此处差个表格）**
+
+* Service Reply
+> Topic: {$LWC-ID}/lwc/ServiceReply
+
+> Way of calling: LWS→LWC
+
+> Description: LWS’s reply to Service Request
+
+Payload：
+
+**（此处差个表格）**
+
+### 2. Sync Request
+> Topic: {$LWS-ID}/lws/SyncReq
+
+> Way of calling: LWC→LWS
+
+> Description: LWC’s request to synchronize UTXO list
+
+Payload：
 
