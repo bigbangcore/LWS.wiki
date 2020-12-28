@@ -10,8 +10,27 @@ MQTT is the underlying transport protocol for the communication between LWS and 
 ![](https://raw.githubusercontent.com/wiki/bigbangcore/LWS/image/lws-net.png)
 ## 3. Communication Protocol
 Conform to MQTT v3.1.1 protocol specifications as follows:
+
 1.QoS is set to QoS0 in Service Request; other commands are set to QoS1 with the maximum times of retransmission as 3.
+
 2. Length of message is within 500B.
+
 3. LWS, LWC agree MQTT’s topic format as follows:
+
+{$LWS-ID}/lwc/{$FUNCTION}
+
 {$LWC-ID}/lwc/{$FUNCTION}
+
 4.The numerical variable in Payload is stored as little endian.
+## 4. Protocol Message Structure
+### 1. Service Request/Reply
+* Service Request
+> Topic: {$LWS-ID}/lws/ServiceReq
+
+> Way of calling: LWC→LWS
+
+> Description: Service Request after LWC is online
+
+Payload：
+
+
