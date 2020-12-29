@@ -1,0 +1,1 @@
+![LWC Hardware interface diagram](https://raw.githubusercontent.com/wiki/bigbangcore/LWS/image/hardware.png)
