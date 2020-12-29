@@ -22,27 +22,19 @@ Check UTXO lists of assigned addresses under the certain branch.
 
 Return json data as illustrated below
 
-`{`
-
-    `"sum": 68301930.52, `
-
-    `"unspents": [`
-
-    `{`
-
-        `"amount": 68301930.52, `
-
-        `"lockuntil": 0, `
-
-        `"out": 0, `
-
-        `"time": 1591440281, `
-
-        `"txid": "5edb7399b0d87ceb06a98f9aedf2f5c6da394dbb9d7480b9aaa1b653d1967bb1"`
-
-    `}]`
-
-`}`
+~~~shell
+ {
+        "sum": 68301930.52, 
+        "unspents": [
+        {
+            "amount": 68301930.52, 
+            "lockuntil": 0, 
+            "out": 0, 
+            "time": 1591440281, 
+            "txid": "5edb7399b0d87ceb06a98f9aedf2f5c6da394dbb9d7480b9aaa1b653d1967bb1"
+        }]
+    }
+~~~
 
 It means at this address under a certain branch, aggregate UTXO sum is 68301930.52. The specific number is a UTXO Sum of the transfer is 68301930.52 with no locked block height（"lockuntil": 0）, it is a direct transfer（"out": 0）, transaction timestamp of when this UTXO is produced is 1591440281.The transaction’s txid is:
 5edb7399b0d87ceb06a98f9aedf2f5c6da394dbb9d7480b9aaa1b653d1967bb1;
@@ -53,27 +45,19 @@ Check transaction id lists of assigned address under certain branches(including 
 
 Return json data as illustrated below
 
-`[  `
-
-    `{  `
-
-        `"txid": "5ed4c041cf8728a5354d637a9e77ca891270a0a971f83ac9e8deed417ea84a5c"`
-  
-    `}, `
-  
-    `{  `
-
-        `"txid": "5ed4c758e18ea39a598620ac59d2e2f9096bbe907b45c6f6a4e4e771b854b7ac"  `
-
-    `},  `
- 
-    `{  `
-
-        `"txid": "5ed4cc3f3310e569d8cbe1464088c142051dc47cb65c510eb25b46fa801a7a9d"  `
-
-    `}  `
-
-`]`
+~~~shell
+    [  
+        {  
+            "txid": "5ed4c041cf8728a5354d637a9e77ca891270a0a971f83ac9e8deed417ea84a5c"  
+        },   
+        {  
+            "txid": "5ed4c758e18ea39a598620ac59d2e2f9096bbe907b45c6f6a4e4e771b854b7ac"  
+        },   
+        {  
+            "txid": "5ed4cc3f3310e569d8cbe1464088c142051dc47cb65c510eb25b46fa801a7a9d"  
+        }  
+    ]
+~~~
 
 There are totally three transactions at this address under the certain branch
 
@@ -83,6 +67,8 @@ There are totally three transactions at this address under the certain branch
 Check detailed information of a certain transaction id
 
 Return json data as illustrated below
+
+~~~shell
 
  {  
         "id": 1,   
@@ -115,7 +101,7 @@ Return json data as illustrated below
         }  
     }  
 
-
+~~~
 
 This transaction means 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm transfers 100000.0BBC to 20c0519nhpsnma9kchat82ddjpb4z72hcp2xefy3deg3thfv4m1wzd5qe, with a sum of commission at 0.05BBC. This transaction has already been confirmed 10122 heights.
 
