@@ -84,38 +84,41 @@ Check detailed information of a certain transaction id
 
 Return json data as illustrated below
 
-`{  `
-    `"id": 1,   `
-    `"jsonrpc": "2.0",   `
-    `"result":   `
-    `{  `
-        `"transaction":   `
-        `{  `
-            `"amount": 100000.0,   `
-            `"anchor": "0000000006854ebdc236f48dbbe5c87312ea0abd7398888374b5ee9a5eb1d291",   `
-            `"blockhash": "000038a068ca5ab79d86b7e958c4b513fa61c58ee164fea96bc97a7bf70af5b3",   `
-            `"confirmations": 10122,   `
-            `"data":"010000ff9cb3d45eac1254540751c7be85a2a7b9f53352cafe6b7b15b14a77737b13cb39723800000000000000000000000000000000000000000000000000000000000000000000858001000000e10d42696742616e6743616d657261e204434349434301a40000c16ff2862300a540420f0000000000a610270000000000008700000000e82101498b63009dfb70f7ee0902ba95cc171f7d7a97ff16d89fd96e1f1b9e7d5f91dac991d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e8506000000008a72380000010000019cb3d45e0000000000000000000000000000000000000000000000000000000000000000000000000001498b63009dfb70f7ee0902ba95cc171f7d7a97ff16d89fd96e1f1b9e7d5f91da0000c16ff286230000000000000000000d42696742616e6743616d657261000040dd411f943895c76c17615ab11b12e1301909df35c848f879575dfa26ca2817255d0d736bed516b5b80017e2417f3eb27ebdc7ff0f726141c9194e441a9d05100",   `
-            `"fork": "0000000006854ebdc236f48dbbe5c87312ea0abd7398888374b5ee9a5eb1d291",   `
-            `"lockuntil": 0,   `
-            `"sendfrom": "1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm",   `
-            `"sendto": "20c0519nhpsnma9kchat82ddjpb4z72hcp2xefy3deg3thfv4m1wzd5qe",   `
-            `"sig":   "35a9e84a23bcb0487bf4baeb94e1dac3147153c5e5e3293bfd76c89a3fb50265a2d80e38f71cee87b81011fcb8078e22996cfddb6dcfc1faa5afeb285425b503",   `
-            `"time": 1591000566,   `
-            `"txfee": 0.05,   `
-            `"txid": "5ed4bdf64fecd6db769f34de0eded820b22d89d660638123908bf4271f686c66",   `
-            `"type": "token",   `
-            `"version": 1,   `
-            `"vin": [  `
-            `{  `
-                `"txid": "5ed4b9a7eb1d8d5355d6948e07f5a854a44c27ced1efad1a93c2343993dfb627",   `
-                `"vout": 1`
-            `}]  `
-        `}  `
-    `}  `
-`}  `
+ {  
+        "id": 1,   
+        "jsonrpc": "2.0",   
+        "result":   
+        {  
+            "transaction":   
+            {  
+                "amount": 100000.0,   
+                "anchor": "0000000006854ebdc236f48dbbe5c87312ea0abd7398888374b5ee9a5eb1d291",   
+                "blockhash": "000038a068ca5ab79d86b7e958c4b513fa61c58ee164fea96bc97a7bf70af5b3",   
+                "confirmations": 10122,   
+                "data":"010000ff9cb3d45eac1254540751c7be85a2a7b9f53352cafe6b7b15b14a77737b13cb39723800000000000000000000000000000000000000000000000000000000000000000000858001000000e10d42696742616e6743616d657261e204434349434301a40000c16ff2862300a540420f0000000000a610270000000000008700000000e82101498b63009dfb70f7ee0902ba95cc171f7d7a97ff16d89fd96e1f1b9e7d5f91dac991d2b15e9aeeb57483889873bd0aea1273c8e5bb8df436c2bd4e8506000000008a72380000010000019cb3d45e0000000000000000000000000000000000000000000000000000000000000000000000000001498b63009dfb70f7ee0902ba95cc171f7d7a97ff16d89fd96e1f1b9e7d5f91da0000c16ff286230000000000000000000d42696742616e6743616d657261000040dd411f943895c76c17615ab11b12e1301909df35c848f879575dfa26ca2817255d0d736bed516b5b80017e2417f3eb27ebdc7ff0f726141c9194e441a9d05100",   
+                "fork": "0000000006854ebdc236f48dbbe5c87312ea0abd7398888374b5ee9a5eb1d291",   
+                "lockuntil": 0,   
+                "sendfrom": "1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm",   
+                "sendto": "20c0519nhpsnma9kchat82ddjpb4z72hcp2xefy3deg3thfv4m1wzd5qe",   
+                "sig":   "35a9e84a23bcb0487bf4baeb94e1dac3147153c5e5e3293bfd76c89a3fb50265a2d80e38f71cee87b81011fcb8078e22996cfddb6dcfc1faa5afeb285425b503",   
+                "time": 1591000566,   
+                "txfee": 0.05,   
+                "txid": "5ed4bdf64fecd6db769f34de0eded820b22d89d660638123908bf4271f686c66",   
+                "type": "token",   
+                "version": 1,   
+                "vin": [  
+                {  
+                    "txid": "5ed4b9a7eb1d8d5355d6948e07f5a854a44c27ced1efad1a93c2343993dfb627",   
+                    "vout": 1
+                }]  
+            }  
+        }  
+    }  
+
+
 
 This transaction means 1965p604xzdrffvg90ax9bk0q3xyqn5zz2vc9zpbe3wdswzazj7d144mm transfers 100000.0BBC to 20c0519nhpsnma9kchat82ddjpb4z72hcp2xefy3deg3thfv4m1wzd5qe, with a sum of commission at 0.05BBC. This transaction has already been confirmed 10122 heights.
+
 
 ### 4.[http://127.0.0.1:9902/sendrawtransaction/hexdata](http://127.0.0.1:9902/sendrawtransaction/hexdata)
 
@@ -143,6 +146,4 @@ A new piece of data has been added successfully
 `}`
 
 Successfully return data of which the id is 5, data content is hello camera
-
-
 
