@@ -86,7 +86,7 @@
 | 2    | crypto_curve25519_scalarmult | 0x64     | 产生指定序号钱包curve25519共享访问密钥         | 0.1.0-Latest |
 | --   | --                           | --       | --                                             | --           |
 |      | *LWS协议操作接口*            |          |                                                |              |
-| 1    | lws_request_signature        | 0x80     | 每次LWS请求的签名操作                          | 0.1.0-Latest |
+| 1    | lws_request_signature        | 0x80     | 每次LWS请求的签名操作                          | 0.1.0        |
 | 2    | lws_nonce                    | 0x81     | 获取nonce                                      | --           |
 | 3    | lws_hash_blake2b             | 0x82     | blake2b hash                                   | --           |
 | 4    | lws_sign_ed25519             | 0x83     | ed25519 sign                                   | --           |
@@ -240,7 +240,7 @@
 * 接口类型：模块管理接口
 * 接口标识：0x09
 * 参数数目：1
-* 参数总长度：1 + 1 +  n字节
+* 参数总长度：1 字节
 * 参数1：需要读取的section，值为0~6
 * 示例请求序列：`0x|0e000000|09000000|09|01000000|00`
 * 返回值数目：2
