@@ -65,45 +65,45 @@
 
 ------
 
-| 序号 | 接口名称                                                     | 接口标识                    | 说明                                           | 版本支持     |
-| ---- | ------------------------------------------------------------ | --------------------------- | ---------------------------------------------- | ------------ |
-|      | *模块管理接口*                                               |                             |                                                |              |
-| 1    | [management_get_about](#41-management_get_about)             | 0x01                        | 获取模块关于信息                               | 0.1.0-Latest |
-| 2    | [management_device_status](#42-management_device_status)     | 0x02                        | 查询模块的运行状态                             | 0.2.0-Latest |
-| 3    | [management_set_pincode](#43-management_set_pincode)         | 0x03                        | 设置(新建&修改)硬件访问密钥                    | 0.2.0-Latest |
-| 4    | [management_access_by_pincode](#44-management_access_by_pincode) | 0x04                        | 硬件模块接入验证（登录）                       | 0.2.0-Latest |
-| 5    | [management_wirte_keypair](#45-management_wirte_keypair)     | 0x05                        | 写入私钥                                       | 0.2.0-Latest |
-| 6    | [management_erase_keypair](#46-management_erase_keypair)     | 0x06                        | 擦除私钥（需要再次验证pincode）                | 0.2.0-Latest |
-| 7    | [management_write_secret](#47-management_write_secret)       | 0x07                        | 写入秘密数据                                   | 0.2.0-Latest |
-| 8    | [management_erase_secret](#48-management_erase_secret)       | 0x08                        | 擦除秘密（需要验证pincode）                    | 0.2.0-Latest |
-| 9    | [management_read_secret](#49-management_read_secret)         | 0x09                        | 读取秘密数据                                   | 0.2.0-Latest |
-| 10   | [management_get_id](#410-management_get_id)                  | 0x0a                        | 获取设备id                                     | 0.2.0-Latest |
-| 11   | [management_reset_device](#411-)                             | management_reset_device0x0b | 重置设备（需要验证pincode）                    | 0.2.0-Latest |
-|      | management_wirte_keypair_v2                                  | 0x0c                        | 写入不同币种keypair                            | --           |
-| --   | --                                                           | --                          | --                                             | --           |
-|      | *钱包操作接口*                                               |                             |                                                |              |
-| 1    | [wallet_get_ed25519_pk](#51-wallet_get_ed25519_pk)           | 0x23                        | 获取指定序号钱包的公钥                         | 0.1.0-Latest |
-| 2    | [wallet_get_curve25519_pk](#52-wallet_get_curve25519_pk)     | 0x24                        | 获取指定序号钱包的curve25519公钥               | 0.1.0-Latest |
-| 3    | [wallet_get_curve25519_sk](#53-wallet_get_curve25519_sk)     | 0x25                        | 获取指定序号钱包的curve25519私钥               | 0.1.0-Latest |
-| 4    | [wallet_get_address](#54-wallet_get_address)                 | 0x26                        | 获取指定序号钱包地址                           | 0.1.0-Latest |
-| --   | --                                                           | --                          | --                                             | --           |
-|      | *交易操作接口*                                               |                             |                                                |              |
-| 1    | [transaction_sign](#61-transaction_sign)                     | 0x45                        | 对外部传入的BBC原始交易序列做签名操作          | 0.1.0-Latest |
-| 2    | transaction_sign_v2                                          | 0x46                        | 支持多币种签名能力                             | --           |
-| --   | --                                                           | --                          | --                                             | --           |
-|      | *加密操作接口*                                               |                             |                                                |              |
-| 1    | [crypto_box_beforenm](#71-crypto_box_beforenm)               | 0x63                        | 产生指定序号钱包与libsoudium兼容的共享访问密钥 | 0.1.0-Latest |
-| 2    | [crypto_curve25519_scalarmult](#72-crypto_curve25519_scalarmult) | 0x64                        | 产生指定序号钱包curve25519共享访问密钥         | 0.1.0-Latest |
-| --   | --                                                           | --                          | --                                             | --           |
-|      | *LWS协议操作接口*                                            |                             |                                                |              |
-| 1    | lws_request_signature                                        | 0x80                        | 每次LWS请求的签名操作                          | 0.1.0        |
-| 2    | lws_nonce                                                    | 0x81                        | 获取nonce                                      | --           |
-| 3    | lws_hash_blake2b                                             | 0x82                        | blake2b hash                                   | --           |
-| 4    | lws_sign_ed25519                                             | 0x83                        | ed25519 sign                                   | --           |
-| --   | --                                                           | --                          | --                                             | --           |
-|      | *Oraclize操作接口*                                           |                             |                                                |              |
-| 1    | oraclize_data_signature                                      | 0xa0                        | 数据签名                                       |              |
-| 2    | oraclize_data_verify                                         | 0xa1                        | 数据验签                                       |              |
+| 序号 | 接口名称                                                     | 接口标识 | 说明                                           | 版本支持     |
+| ---- | ------------------------------------------------------------ | -------- | ---------------------------------------------- | ------------ |
+|      | *模块管理接口*                                               |          |                                                |              |
+| 1    | [management_get_about](#41-management_get_about)             | 0x01     | 获取模块关于信息                               | 0.1.0-Latest |
+| 2    | [management_device_status](#42-management_device_status)     | 0x02     | 查询模块的运行状态                             | 0.2.0-Latest |
+| 3    | [management_set_pincode](#43-management_set_pincode)         | 0x03     | 设置(新建&修改)硬件访问密钥                    | 0.2.0-Latest |
+| 4    | [management_access_by_pincode](#44-management_access_by_pincode) | 0x04     | 硬件模块接入验证（登录）                       | 0.2.0-Latest |
+| 5    | [management_wirte_keypair](#45-management_wirte_keypair)     | 0x05     | 写入私钥                                       | 0.2.0-Latest |
+| 6    | [management_erase_keypair](#46-management_erase_keypair)     | 0x06     | 擦除私钥（需要再次验证pincode）                | 0.2.0-Latest |
+| 7    | [management_write_secret](#47-management_write_secret)       | 0x07     | 写入秘密数据                                   | 0.2.0-Latest |
+| 8    | [management_erase_secret](#48-management_erase_secret)       | 0x08     | 擦除秘密（需要验证pincode）                    | 0.2.0-Latest |
+| 9    | [management_read_secret](#49-management_read_secret)         | 0x09     | 读取秘密数据                                   | 0.2.0-Latest |
+| 10   | [management_get_id](#410-management_get_id)                  | 0x0a     | 获取设备id                                     | 0.2.0-Latest |
+| 11   | [management_reset_device](#411-management_reset_device)      | 0x0b     | 重置设备（需要验证pincode）                    | 0.2.0-Latest |
+|      | management_wirte_keypair_v2                                  | 0x0c     | 写入不同币种keypair                            | --           |
+| --   | --                                                           | --       | --                                             | --           |
+|      | *钱包操作接口*                                               |          |                                                |              |
+| 1    | [wallet_get_ed25519_pk](#51-wallet_get_ed25519_pk)           | 0x23     | 获取指定序号钱包的公钥                         | 0.1.0-Latest |
+| 2    | [wallet_get_curve25519_pk](#52-wallet_get_curve25519_pk)     | 0x24     | 获取指定序号钱包的curve25519公钥               | 0.1.0-Latest |
+| 3    | [wallet_get_curve25519_sk](#53-wallet_get_curve25519_sk)     | 0x25     | 获取指定序号钱包的curve25519私钥               | 0.1.0-Latest |
+| 4    | [wallet_get_address](#54-wallet_get_address)                 | 0x26     | 获取指定序号钱包地址                           | 0.1.0-Latest |
+| --   | --                                                           | --       | --                                             | --           |
+|      | *交易操作接口*                                               |          |                                                |              |
+| 1    | [transaction_sign](#61-transaction_sign)                     | 0x45     | 对外部传入的BBC原始交易序列做签名操作          | 0.1.0-Latest |
+| 2    | transaction_sign_v2                                          | 0x46     | 支持多币种签名能力                             | --           |
+| --   | --                                                           | --       | --                                             | --           |
+|      | *加密操作接口*                                               |          |                                                |              |
+| 1    | [crypto_box_beforenm](#71-crypto_box_beforenm)               | 0x63     | 产生指定序号钱包与libsoudium兼容的共享访问密钥 | 0.1.0-Latest |
+| 2    | [crypto_curve25519_scalarmult](#72-crypto_curve25519_scalarmult) | 0x64     | 产生指定序号钱包curve25519共享访问密钥         | 0.1.0-Latest |
+| --   | --                                                           | --       | --                                             | --           |
+|      | *LWS协议操作接口*                                            |          |                                                |              |
+| 1    | lws_request_signature                                        | 0x80     | 每次LWS请求的签名操作                          | 0.1.0        |
+| 2    | lws_nonce                                                    | 0x81     | 获取nonce                                      | --           |
+| 3    | lws_hash_blake2b                                             | 0x82     | blake2b hash                                   | --           |
+| 4    | lws_sign_ed25519                                             | 0x83     | ed25519 sign                                   | --           |
+| --   | --                                                           | --       | --                                             | --           |
+|      | *Oraclize操作接口*                                           |          |                                                |              |
+| 1    | oraclize_data_signature                                      | 0xa0     | 数据签名                                       |              |
+| 2    | oraclize_data_verify                                         | 0xa1     | 数据验签                                       |              |
 
 ### 4  模块管理接口说明
 
