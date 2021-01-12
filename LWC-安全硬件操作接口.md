@@ -67,7 +67,7 @@
 
 | 序号 | 接口名称                                                     | 接口标识 | 说明                                           | 版本支持     |
 | ---- | ------------------------------------------------------------ | -------- | ---------------------------------------------- | ------------ |
-| --   | *模块管理接口*                                               |          |                                                |              |
+|      | *模块管理接口*                                               |          |                                                |              |
 | 1    | [management_get_about](#41-management_get_about)             | 0x01     | 获取模块关于信息                               | 0.1.0-Latest |
 | 2    | [management_device_status](#42-management_device_status)     | 0x02     | 查询模块的运行状态                             | 0.2.0-Latest |
 | 3    | [management_set_pincode](#43-management_set_pincode)         | 0x03     | 设置(新建&修改)硬件访问密钥                    | 0.2.0-Latest |
@@ -85,9 +85,9 @@
 | 2    | [wallet_get_curve25519_pk](#52-wallet_get_curve25519_pk)     | 0x24     | 获取指定序号钱包的curve25519公钥               | 0.1.0-Latest |
 | 3    | [wallet_get_curve25519_sk](#53-wallet_get_curve25519_sk)     | 0x25     | 获取指定序号钱包的curve25519私钥               | 0.1.0-Latest |
 | 4    | [wallet_get_address](#54-wallet_get_address)                 | 0x26     | 获取指定序号钱包地址                           | 0.1.0-Latest |
-| --   | *Oraclize(预言机)交易操作接口*                               |          |                                                |              |
-| 1    | oraclize_data_signature                                      | 0x43     | 非交易数据签名                                 |              |
-| 2    | oraclize_data_verify                                         | 0x44     | 非交易数据验签                                 |              |
+| --   | *Oraclize(预言机)操作接口*                                   |          |                                                |              |
+| 1    | [oraclize_data_signature](#61-oraclize_data_signature)       | 0x43     | 非交易数据签名                                 |              |
+| 2    | [oraclize_data_verify](#62-oraclize_data_verify)             | 0x44     | 非交易数据验签                                 |              |
 | 3    | [oraclize_transaction_signature](#63-oraclize_transaction_signature) | 0x45     | 对外部传入的BBC原始交易序列做签名操作          | 0.1.0-Latest |
 | 4    | oraclize_transaction_signature_v2                            | 0x47     | 支持多币种签名能力                             | --           |
 | --   | *加密操作接口*                                               |          |                                                |              |
@@ -355,6 +355,25 @@
 ### 6 交易操作接口说明
 
 ------
+
+#### 6.1 oraclize_data_signature
+
+* 接口类型：交易操作接口
+* 接口标识：0x43
+* 参数数目：3
+* 参数总长度：1 + n（n为原始transaction序列化后的长度）
+* 参数1：0x00~0x06，对应钱包的序号
+* 参数2：待签名字节流长度
+* 参数3：待签名字节流（小端序）
+* 示例请求序列：``
+* 返回值数目：1
+* 返回值总长度：64
+* 返回值1：64字节的签名数据
+* 示例响应序列：``
+* 状态码说明：1~5-设备异常；6-钱包序号超出范围；7-钱包不可用（未设置密钥）
+* 备注：
+
+#### 6.2 oraclize_data_verify
 
 #### 6.3 oraclize_transaction_signature
 
