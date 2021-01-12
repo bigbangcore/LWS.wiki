@@ -1,11 +1,12 @@
 ### 0 版本
 
-| 版本  | 内容               | 日期       | 修改者   |
-| ----- | ------------------ | ---------- | -------- |
-| 0.1.0 | 基础加密与签名功能 | 2020-09-12 | Gao Chun |
-| 0.2.0 | 设备管理接口       | 2021-01-12 | Gao Chun |
+------
 
-
+| 版本  | 内容                                   | 日期       | 修改者   |
+| ----- | -------------------------------------- | ---------- | -------- |
+| 0.1.0 | 基础加密与签名功能                     | 2020-09-12 | Gao Chun |
+| 0.2.0 | 添加设备管理接口                       | 2021-01-12 | Gao Chun |
+| 0.2.1 | 整理接口名称，加入oraclize系列接口列表 | 2021-01-12 | Gao Chun |
 
 ### 1 概述
 
@@ -64,47 +65,51 @@
 
 ------
 
-| 序号 | 接口名称                     | 接口标识 | 说明                                           | 版本支持     |
-| ---- | ---------------------------- | -------- | ---------------------------------------------- | ------------ |
-|      | *模块管理接口*               |          |                                                |              |
-| 1    | get_about                    | 0x01     | 获取模块关于信息                               | 0.1.0-Latest |
-| 2    | device_status                | 0x02     | 查询模块的运行状态                             | 0.2.0-Latest |
-| 3    | set_pincode                  | 0x03     | 设置(新建&修改)硬件访问密钥                    | 0.2.0-Latest |
-| 4    | access_by_pincode            | 0x04     | 硬件模块接入验证（登录）                       | 0.2.0-Latest |
-| 5    | wirte_keypair                | 0x05     | 写入私钥                                       | 0.2.0-Latest |
-| 6    | erase_keypair                | 0x06     | 擦除私钥（需要再次验证pincode）                | 0.2.0-Latest |
-| 7    | write_secret                 | 0x07     | 写入秘密数据                                   | 0.2.0-Latest |
-| 8    | erase_secret                 | 0x08     | 擦除秘密（需要验证pincode）                    | 0.2.0-Latest |
-| 9    | read_secret                  | 0x09     | 读取秘密数据                                   | 0.2.0-Latest |
-| 10   | get_id                       | 0x0a     | 获取设备id                                     | 0.2.0-Latest |
-| 11   | reset_device                 | 0x0b     | 重置设备（需要验证pincode）                    | 0.2.0-Latest |
-| --   | --                           | --       | --                                             | --           |
-|      | *钱包操作接口*               |          |                                                |              |
-| 1    | get_wallet_ed25519_pk        | 0x23     | 获取指定序号钱包的公钥                         | 0.1.0-Latest |
-| 2    | get_wallet_curve25519_pk     | 0x24     | 获取指定序号钱包的curve25519公钥               | 0.1.0-Latest |
-| 3    | get_wallet_curve25519_sk     | 0x25     | 获取指定序号钱包的curve25519私钥               | 0.1.0-Latest |
-| 4    | get_wallet_address           | 0x26     | 获取指定序号钱包地址                           | 0.1.0-Latest |
-| --   | --                           | --       | --                                             | --           |
-|      | *交易操作接口*               |          |                                                |              |
-| 1    | wirte_keypair_v2             | 0x44     | 写入不同币种keypair                            | --           |
-| 2    | sign_transaction             | 0x45     | 对外部传入的BBC原始交易序列做签名操作          | 0.1.0-Latest |
-| 3    | sign_transaction_v2          | 0x46     | 支持多币种签名能力                             | --           |
-| --   | --                           | --       | --                                             | --           |
-|      | *加密操作接口*               |          |                                                |              |
-| 1    | crypto_box_beforenm          | 0x63     | 产生指定序号钱包与libsoudium兼容的共享访问密钥 | 0.1.0-Latest |
-| 2    | crypto_curve25519_scalarmult | 0x64     | 产生指定序号钱包curve25519共享访问密钥         | 0.1.0-Latest |
-| --   | --                           | --       | --                                             | --           |
-|      | *LWS协议操作接口*            |          |                                                |              |
-| 1    | lws_request_signature        | 0x80     | 每次LWS请求的签名操作                          | 0.1.0        |
-| 2    | lws_nonce                    | 0x81     | 获取nonce                                      | --           |
-| 3    | lws_hash_blake2b             | 0x82     | blake2b hash                                   | --           |
-| 4    | lws_sign_ed25519             | 0x83     | ed25519 sign                                   | --           |
+| 序号 | 接口名称                                      | 接口标识 | 说明                                           | 版本支持     |
+| ---- | --------------------------------------------- | -------- | ---------------------------------------------- | ------------ |
+|      | *模块管理接口*                                |          |                                                |              |
+| 1    | [management_get_about](#management_get_about) | 0x01     | 获取模块关于信息                               | 0.1.0-Latest |
+| 2    | management_device_status                      | 0x02     | 查询模块的运行状态                             | 0.2.0-Latest |
+| 3    | management_set_pincode                        | 0x03     | 设置(新建&修改)硬件访问密钥                    | 0.2.0-Latest |
+| 4    | management_access_by_pincode                  | 0x04     | 硬件模块接入验证（登录）                       | 0.2.0-Latest |
+| 5    | management_wirte_keypair                      | 0x05     | 写入私钥                                       | 0.2.0-Latest |
+| 6    | management_erase_keypair                      | 0x06     | 擦除私钥（需要再次验证pincode）                | 0.2.0-Latest |
+| 7    | management_write_secret                       | 0x07     | 写入秘密数据                                   | 0.2.0-Latest |
+| 8    | management_erase_secret                       | 0x08     | 擦除秘密（需要验证pincode）                    | 0.2.0-Latest |
+| 9    | management_read_secret                        | 0x09     | 读取秘密数据                                   | 0.2.0-Latest |
+| 10   | management_get_id                             | 0x0a     | 获取设备id                                     | 0.2.0-Latest |
+| 11   | management_reset_device                       | 0x0b     | 重置设备（需要验证pincode）                    | 0.2.0-Latest |
+|      | management_wirte_keypair_v2                   | 0x0c     | 写入不同币种keypair                            | --           |
+| --   | --                                            | --       | --                                             | --           |
+|      | *钱包操作接口*                                |          |                                                |              |
+| 1    | wallet_get_ed25519_pk                         | 0x23     | 获取指定序号钱包的公钥                         | 0.1.0-Latest |
+| 2    | wallet_get_curve25519_pk                      | 0x24     | 获取指定序号钱包的curve25519公钥               | 0.1.0-Latest |
+| 3    | wallet_get_curve25519_sk                      | 0x25     | 获取指定序号钱包的curve25519私钥               | 0.1.0-Latest |
+| 4    | wallet_get_address                            | 0x26     | 获取指定序号钱包地址                           | 0.1.0-Latest |
+| --   | --                                            | --       | --                                             | --           |
+|      | *交易操作接口*                                |          |                                                |              |
+| 1    | transaction_sign                              | 0x45     | 对外部传入的BBC原始交易序列做签名操作          | 0.1.0-Latest |
+| 2    | transaction_sign_v2                           | 0x46     | 支持多币种签名能力                             | --           |
+| --   | --                                            | --       | --                                             | --           |
+|      | *加密操作接口*                                |          |                                                |              |
+| 1    | crypto_box_beforenm                           | 0x63     | 产生指定序号钱包与libsoudium兼容的共享访问密钥 | 0.1.0-Latest |
+| 2    | crypto_curve25519_scalarmult                  | 0x64     | 产生指定序号钱包curve25519共享访问密钥         | 0.1.0-Latest |
+| --   | --                                            | --       | --                                             | --           |
+|      | *LWS协议操作接口*                             |          |                                                |              |
+| 1    | lws_request_signature                         | 0x80     | 每次LWS请求的签名操作                          | 0.1.0        |
+| 2    | lws_nonce                                     | 0x81     | 获取nonce                                      | --           |
+| 3    | lws_hash_blake2b                              | 0x82     | blake2b hash                                   | --           |
+| 4    | lws_sign_ed25519                              | 0x83     | ed25519 sign                                   | --           |
+| --   | --                                            | --       | --                                             | --           |
+|      | *Oraclize操作接口*                            |          |                                                |              |
+| 1    | oraclize_data_signature                       | 0xa0     | 数据签名                                       |              |
+| 2    | oraclize_data_verify                          | 0xa1     | 数据验签                                       |              |
 
 ### 4  模块管理接口说明
 
 ------
 
-#### 4.1 get_about
+#### 4.1 management_get_about
 
 * 接口类型：模块管理接口
 * 接口标识：0x01
@@ -119,7 +124,7 @@
 * 状态码说明：0x9000表示接口调用正常，其他表示接口调用异常
 * 备注：
 
-#### 4.2 device_status
+#### 4.2 management_device_status
 
 * 接口类型：模块管理接口
 * 接口标识：0x02
@@ -148,7 +153,7 @@
 * 状态码说明：0x9000表示接口调用正常，其他表示接口调用异常
 * 备注：
 
-#### 4.3 set_pincode
+#### 4.3 management_set_pincode
 
 * 接口类型：模块管理接口
 * 接口标识：0x03
@@ -165,7 +170,7 @@
 * 状态码说明：1~5-设备异常，6-new pincode长度不符合；7-old pincode的长度不符合；8-new pincode不符合ascii限制；9-old pincode不符合ascii限制；10-old pincode不匹配，无法修改；11-初始密码不匹配（查看备注）；12-设备异常；0-修改pincode成功
 * 备注：新设备默认密码为"111111"（device_status接口对应返回值为1的情况），此时访问除get_about、device_status、set_pincode以外的接口将被拒绝服务，访问access_by_pincode接口持续返回`未启用`返回码，用户此时设置密码需将old pincode设置为"111111"
 
-#### 4.4 access_by_pincode
+#### 4.4 management_access_by_pincode
 
 * 接口类型：模块管理接口
 * 接口标识：0x04
@@ -179,7 +184,7 @@
 * 状态码说明：1~5-设备异常， 6-pincode少于6字符；7-pincode有非ascii码字符；8-pincode访问未启用，需修改密码；9-设备异常；10-pincode不匹配
 * 备注：
 
-#### 4.5 wirte_keypair
+#### 4.5 management_wirte_keypair
 
 * 接口类型：模块管理接口
 * 接口标识：0x05
@@ -195,7 +200,7 @@
 * 状态码说明：1~5-设备异常；6-slot编号超出范围；7-无效币种；10-存储位置已被占用，写入需要先擦除原密钥；11-写入异常，私钥验证失败；
 * 备注：
 
-#### 4.6 erase_keypair
+#### 4.6 management_erase_keypair
 
 * 接口类型：模块管理接口
 * 接口标识：0x06
@@ -211,7 +216,7 @@
 * 状态码说明：1~5-设备异常；6-solt编号超出范围；10-pincode异常
 * 备注：
 
-#### 4.7 write_secret
+#### 4.7 management_write_secret
 
 * 接口类型：模块管理接口
 * 接口标识：0x07
@@ -228,7 +233,7 @@
 * 状态码说明：6-section编号超出范围；7-数据长度超长；8-存储位置已被占用，写入需要先擦除原数据；9~11-写入异常
 * 备注：
 
-#### 4.8 erase_secret
+#### 4.8 management_erase_secret
 
 * 接口类型：模块管理接口
 * 接口标识：0x08
@@ -244,7 +249,7 @@
 * 状态码说明：6-solt编号超出范围；8-擦除异常；10-pincode不匹配
 * 备注：
 
-#### 4.9 read_secret
+#### 4.9 management_read_secret
 
 * 接口类型：模块管理接口
 * 接口标识：0x09
@@ -260,7 +265,7 @@
 * 状态码说明：6-section编号超出范围；8-存储位置无数据
 * 备注：
 
-#### 4.10 get_id
+#### 4.10 management_get_id
 
 * 接口类型：模块管理接口
 * 接口标识：0x0a
@@ -274,7 +279,7 @@
 * 状态码说明：1~5-设备异常
 * 备注：设备ID共有32字节，其中开头2字节和末尾2字节为固定标识，值分别为：0x0123和0xcdef；中间28字节为实际的全局唯一内容，其中前8字节为设备出厂时间的纳秒数，后20字节为设备出厂时产生的硬件随机数；二者可以分别使用也可以合并使用，均可作为识别设备身份的标识
 
-#### 4.11 reset_device
+#### 4.11 management_reset_device
 
 * 接口类型：模块管理接口
 * 接口标识：0x0b
@@ -293,7 +298,7 @@
 
 ------
 
-#### 5.1 get_wallet_ed25519_pk
+#### 5.1 wallet_get_ed25519_pk
 
 * 接口类型：钱包操作接口
 * 接口标识：0x23
@@ -308,7 +313,7 @@
 * 状态码说明：1~5-设备异常；6-钱包序号超出范围；7-钱包不可用（未设置密钥）
 * 备注：
 
-#### 5.2 get_wallet_curve25519_pk
+#### 5.2 wallet_get_curve25519_pk
 
 * 接口类型：钱包操作接口
 * 接口标识：0x24
@@ -323,7 +328,7 @@
 * 状态码说明：1~5-设备异常；6-钱包序号超出范围；7-钱包不可用（未设置密钥）；8-公钥转换失败
 * 备注：
 
-#### 5.3 get_wallet_curve25519_sk
+#### 5.3 wallet_get_curve25519_sk
 
 * 接口类型：钱包操作接口
 * 接口标识：0x25
@@ -338,7 +343,7 @@
 * 状态码说明：1~5-设备异常；6-钱包序号超出范围；7-钱包不可用（未设置密钥）；8-私钥转换失败
 * 备注：
 
-#### 5.4 get_wallet_address
+#### 5.4 wallet_get_address
 
 * 接口类型：钱包操作接口
 * 接口标识：0x26
@@ -357,7 +362,7 @@
 
 ------
 
-#### 6.1 sign_transaction
+#### 6.1 transaction_sign
 
 * 接口类型：交易操作接口
 * 接口标识：0x45
@@ -373,7 +378,7 @@
 * 状态码说明：1~5-设备异常；6-钱包序号超出范围；7-钱包不可用（未设置密钥）
 * 备注：
 
-#### 6.2 sign_transaction_v2
+#### 6.2 transaction_sign_v2
 
 * 接口类型：交易操作接口
 * 接口标识：0x46
