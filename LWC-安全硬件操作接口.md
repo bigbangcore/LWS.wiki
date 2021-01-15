@@ -80,17 +80,17 @@
 | 10   | [management_get_id](#410-management_get_id)                  | 0x0a     | 获取设备id                                     | 0.2.0-Latest |
 | 11   | [management_reset_device](#411-management_reset_device)      | 0x0b     | 重置设备（需要验证pincode）                    | 0.2.0-Latest |
 |      | management_wirte_keypair_v2                                  | 0x0c     | 写入不同币种keypair                            | --           |
-| --   | *钱包操作接口*                                               |          |                                                |              |
+|      | *钱包操作接口*                                               |          |                                                |              |
 | 1    | [wallet_get_ed25519_pk](#51-wallet_get_ed25519_pk)           | 0x23     | 获取指定序号钱包的公钥                         | 0.1.0-Latest |
 | 2    | [wallet_get_curve25519_pk](#52-wallet_get_curve25519_pk)     | 0x24     | 获取指定序号钱包的curve25519公钥               | 0.1.0-Latest |
 | 3    | [wallet_get_curve25519_sk](#53-wallet_get_curve25519_sk)     | 0x25     | 获取指定序号钱包的curve25519私钥               | 0.1.0-Latest |
 | 4    | [wallet_get_address](#54-wallet_get_address)                 | 0x26     | 获取指定序号钱包地址                           | 0.1.0-Latest |
-| --   | *Oraclize(预言机)操作接口*                                   |          |                                                |              |
+|      | *Oraclize(预言机)操作接口*                                   |          |                                                |              |
 | 1    | [oraclize_data_signature](#61-oraclize_data_signature)       | 0x43     | 非交易数据签名                                 |              |
 | 2    | [oraclize_data_verify](#62-oraclize_data_verify)             | 0x44     | 非交易数据验签                                 |              |
 | 3    | [oraclize_transaction_signature](#63-oraclize_transaction_signature) | 0x45     | 对外部传入的BBC原始交易序列做签名操作          | 0.1.0-Latest |
 | 4    | oraclize_transaction_signature_v2                            | 0x47     | 支持多币种签名能力                             | --           |
-| --   | *加密操作接口*                                               |          |                                                |              |
+|      | *加密操作接口*                                               |          |                                                |              |
 | 1    | [crypto_box_beforenm](#71-crypto_box_beforenm)               | 0x63     | 产生指定序号钱包与libsoudium兼容的共享访问密钥 | 0.1.0-Latest |
 | 2    | [crypto_curve25519_scalarmult](#72-crypto_curve25519_scalarmult) | 0x64     | 产生指定序号钱包curve25519共享访问密钥         | 0.1.0-Latest |
 | --   | *LWS协议操作接口*                                            |          |                                                |              |
