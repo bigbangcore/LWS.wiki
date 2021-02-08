@@ -43,17 +43,17 @@ c.响应数据
 
 d.UTXO相关结构和数据定义
 
-| 序号 | 名称        | 描述                                         | Bytes    |
-| ---- | ----------- | -------------------------------------------- | -------- |
-| 1    | txid        | 所属交易的hash值                             | 32       |
-| 2    | out         | 对应UTXO的输出序号                           | 1        |
-| 3    | blockheight | UTXO所处区块高度（0xFFFFFFFF表示在txpool中） | 4        |
-| 4    | type        | 所属的tx类型                                 | 2        |
-| 5    | amount      | UTXO的数值                                   | 8        |
-| 6    | sender      | 发送tx的地址                                 | 33       |
-| 7    | lockuntil   | UTXO的冻结高度                               | 4        |
-| 8    | datasize    | tx data的长度                                | 2        |
-| 9    | data        | tx data binary                               | datasize |
+| 序号 | 名称      | 描述               | Bytes    |
+| ---- | --------- | ------------------ | -------- |
+| 1    | txid      | 所属交易的hash值   | 32       |
+| 2    | out       | 对应UTXO的输出序号 | 1        |
+| 3    | timestamp | 交易时间           | 4        |
+| 4    | type      | 所属的tx类型       | 2        |
+| 5    | amount    | UTXO的数值         | 8        |
+| 6    | sender    | 发送tx的地址       | 33       |
+| 7    | lockuntil | UTXO的冻结高度     | 4        |
+| 8    | datasize  | tx data的长度      | 2        |
+| 9    | data      | tx data binary     | datasize |
 
 
 
@@ -76,6 +76,7 @@ c.响应数据
 | 序号 | 名称  | 描述                        | Bytes |
 | ---- | ----- | --------------------------- | ----- |
 | 1    | nonce | 同对应发送交易请求中的nonce | 4     |
+| 2    | txid  | 新交易上链产生的txid        | 32    |
 
 d.TxData数据结构定义
 

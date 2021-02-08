@@ -86,14 +86,14 @@
 | 3    | [wallet_get_curve25519_sk](#53-wallet_get_curve25519_sk)     | 0x25     | 获取指定序号钱包的curve25519私钥               | 0.1.0-Latest |
 | 4    | [wallet_get_address](#54-wallet_get_address)                 | 0x26     | 获取指定序号钱包地址                           | 0.1.0-Latest |
 |      | *Oraclize(预言机)操作接口*                                   |          |                                                |              |
-| 1    | [oraclize_data_signature](#61-oraclize_data_signature)       | 0x43     | 非交易数据签名                                 |              |
-| 2    | [oraclize_data_verify](#62-oraclize_data_verify)             | 0x44     | 非交易数据验签                                 |              |
+| 1    | [oraclize_data_signature](#61-oraclize_data_signature)       | 0x43     | 非交易数据签名                                 | 0.2.1-Latest |
+| 2    | [oraclize_data_verify](#62-oraclize_data_verify)             | 0x44     | 非交易数据验签                                 | 0.2.1-Latest |
 | 3    | [oraclize_transaction_signature](#63-oraclize_transaction_signature) | 0x45     | 对外部传入的BBC原始交易序列做签名操作          | 0.1.0-Latest |
 | 4    | oraclize_transaction_signature_v2                            | 0x47     | 支持多币种签名能力                             | --           |
 |      | *加密操作接口*                                               |          |                                                |              |
 | 1    | [crypto_box_beforenm](#71-crypto_box_beforenm)               | 0x63     | 产生指定序号钱包与libsoudium兼容的共享访问密钥 | 0.1.0-Latest |
 | 2    | [crypto_curve25519_scalarmult](#72-crypto_curve25519_scalarmult) | 0x64     | 产生指定序号钱包curve25519共享访问密钥         | 0.1.0-Latest |
-| --   | *LWS协议操作接口*                                            |          |                                                |              |
+|      | *LWS协议操作接口*                                            |          |                                                |              |
 | 1    | lws_request_signature                                        | 0x80     | 每次LWS请求的签名操作                          | 0.1.0        |
 | 2    | lws_nonce                                                    | 0x81     | 获取nonce                                      | --           |
 | 3    | lws_hash_blake2b                                             | 0x82     | blake2b hash                                   | --           |
