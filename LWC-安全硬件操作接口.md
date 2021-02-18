@@ -7,6 +7,7 @@
 | 0.1.0 | 基础加密与签名功能                     | 2020-09-12 | Gao Chun |
 | 0.2.0 | 添加设备管理接口                       | 2021-01-12 | Gao Chun |
 | 0.2.1 | 整理接口名称，加入oraclize系列接口列表 | 2021-01-12 | Gao Chun |
+| 0.2.2 | 添加management_clear_session接口       | 2021-02-18 | Gao Chun |
 
 ### 1 概述
 
@@ -79,7 +80,8 @@
 | 9    | [management_read_secret](#49-management_read_secret)         | 0x09     | 读取秘密数据                                   | 0.2.0-Latest |
 | 10   | [management_get_id](#410-management_get_id)                  | 0x0a     | 获取设备id                                     | 0.2.0-Latest |
 | 11   | [management_reset_device](#411-management_reset_device)      | 0x0b     | 重置设备（需要验证pincode）                    | 0.2.0-Latest |
-|      | management_wirte_keypair_v2                                  | 0x0c     | 写入不同币种keypair                            | --           |
+| 12   | [management_clear_session](#412-management_clear_session)    | 0x0c     | 退出已登录设备                                 | 0.2.1-Latest |
+|      | management_wirte_keypair_v2                                  |          | 写入不同币种keypair                            | --           |
 |      | *钱包操作接口*                                               |          |                                                |              |
 | 1    | [wallet_get_ed25519_pk](#51-wallet_get_ed25519_pk)           | 0x23     | 获取指定序号钱包的公钥                         | 0.1.0-Latest |
 | 2    | [wallet_get_curve25519_pk](#52-wallet_get_curve25519_pk)     | 0x24     | 获取指定序号钱包的curve25519公钥               | 0.1.0-Latest |
@@ -286,6 +288,20 @@
 * 返回值总长度：0
 * 示例响应序列：`0x|0f000000|11000000|0090|0b|00000000`
 * 状态码说明：10-pincode不匹配；9-擦除secret异常；8-擦除keypair异常
+* 备注：
+
+#### 4.12 management_clear_session
+
+* 接口类型：模块管理接口
+* 接口标识：0x0c
+* 参数数目：0
+* 参数总长度：0
+* 示例请求序列：`0x|0d000000|10000000|0c|00000000`
+* 返回值数目：1
+* 返回值总长度：32
+* 返回值2：读取的设备id
+* 示例响应序列：`0x|0f000000|10000000|0090|0c|00000000`
+* 状态码说明：只返回0090-成功，4590-未登录，5690-参数长度错误
 * 备注：
 
 ### 5 钱包操作接口说明
